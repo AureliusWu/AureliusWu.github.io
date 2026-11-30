@@ -1,7 +1,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { setTimeout as delay } from 'node:timers/promises';
+import { createGitHubRequest, GitHubRateLimitError } from './github-api.mjs';
 import { configs, owner, latestFormal, latestPrerelease, readmeCandidate, readmeVersion, snapshot, projectPages } from './project-card.mjs';
 import { normalizePublicRepositories, renderRepositoriesPage, updateRepositoryLink } from './public-repositories.mjs';
 
@@ -9,38 +9,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const token = process.env.GH_TOKEN || process.env.GITHUB_TOKEN || '';
 const dryRun = process.argv.includes('--dry-run');
 const read = name => readFileSync(resolve(root, name), 'utf8');
-const api = 'https://api.github.com';
-
-async function request(path, { allowMissing = false, anonymousOnly = false } = {}) {
-  const url = api + path;
-  const anonymous = {
-    Accept: 'application/vnd.github+json',
-    'User-Agent': 'AureliusWu-portfolio-sync/2.0',
-    'X-GitHub-Api-Version': '2022-11-28',
-  };
-  const headers = token && !anonymousOnly ? [{ ...anonymous, Authorization: `Bearer ${token}` }, anonymous] : [anonymous];
-  for (const [index, auth] of headers.entries()) {
-    for (let attempt = 0; attempt < 3; attempt++) {
-      let response;
-      try {
-        response = await fetch(url, { headers: auth, cache: 'no-store', redirect: 'error', signal: AbortSignal.timeout(15000) });
-      } catch (error) {
-        if (attempt === 2) throw new Error(`GET ${path} failed: ${error.cause?.code ?? error.name}`);
-        await delay((attempt + 1) * 500);
-        continue;
-      }
-      if (response.ok) return response.json();
-      if ([401, 403, 404].includes(response.status) && index < headers.length - 1) break;
-      if (response.status === 404 && allowMissing) return null;
-      if (attempt < 2 && (response.status === 429 || response.status >= 500)) {
-        await delay((attempt + 1) * 500);
-        continue;
-      }
-      throw new Error(`GET ${path} failed: HTTP ${response.status}`);
-    }
-  }
-  throw new Error(`GET ${path} failed`);
-}
+const request = createGitHubRequest(token);
 
 async function publicOwnedRepositories() {
   const rows = [];
@@ -55,10 +24,8 @@ async function publicOwnedRepositories() {
 
 async function lookup(config) {
   const prefix = `/repos/${owner}/${config.repo}`;
-  const [release, releases] = await Promise.all([
-    request(`${prefix}/releases/latest`, { allowMissing: true }),
-    request(`${prefix}/releases?per_page=100`),
-  ]);
+  const release = await request(`${prefix}/releases/latest`, { allowMissing: true });
+  const releases = await request(`${prefix}/releases?per_page=100`);
   const formal = latestFormal(release, config.repo);
   const preview = latestPrerelease(releases, formal, config.repo);
   if (formal === null && releases.some(raw => raw.draft === false && raw.prerelease === false)) {
@@ -95,6 +62,7 @@ for (const config of configs) {
     const project = await lookup(config);
     if (project) projects.push(project);
   } catch (error) {
+    if (error instanceof GitHubRateLimitError) throw error;
     if (!lastKnown && config.demo) throw error;
     console.warn(`Version lookup failed for ${config.repo}; ${lastKnown ? 'keeping the last verified version' : 'no version snapshot added'}. ${error.message}`);
     if (lastKnown) projects.push(lastKnown);
