@@ -47,6 +47,17 @@ async function layout(page, name) {
   assert.deepEqual(await page.locator('.project-card').evaluateAll(cards => cards.slice(0, 2).map(card => card.dataset.project)), ['Agent', 'ImageLore']);
   assert.equal(await page.locator('a a').count(), 0);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, `${name}: horizontal overflow`);
+  const applications = await page.getByRole('navigation', { name: '应用入口' }).evaluate(nav => {
+    const bounds = nav.getBoundingClientRect();
+    const touch = matchMedia('(max-width: 860px), (pointer: coarse)').matches;
+    const links = [...nav.querySelectorAll('a')].map(link => link.getBoundingClientRect());
+    return {
+      count: links.length,
+      confined: links.every(link => link.left >= bounds.left && link.right <= bounds.right),
+      touchTargets: !touch || links.every(link => link.width >= 44 && link.height >= 44),
+    };
+  });
+  assert.deepEqual(applications, { count: 9, confined: true, touchTargets: true }, `${name}: clipped or small application link`);
   for (const button of await page.locator('.demo-link').all()) {
     await button.scrollIntoViewIfNeeded();
     const state = await button.evaluate(link => {
