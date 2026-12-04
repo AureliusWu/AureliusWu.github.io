@@ -1,0 +1,15 @@
+{
+  "name": "aureliuswu-portfolio-checks",
+  "private": true,
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "test": "node --test scripts/*.test.mjs",
+    "check": "node scripts/check-portfolio-sync.mjs && node scripts/check-homepage.mjs",
+    "test:browser": "node scripts/check-browser.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}

@@ -26,20 +26,18 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
+          cache: npm
 
       - name: Test repeated metadata synchronization
-        run: node --test scripts/*.test.mjs
+        run: npm test
 
       - name: Sync project versions and public repositories
         env:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/sync-projects.mjs
 
-      - name: Validate synchronized metadata
-        run: node scripts/check-portfolio-sync.mjs
-
-      - name: Verify homepage structure
-        run: node scripts/check-homepage.mjs
+      - name: Verify synchronized metadata and homepage
+        run: npm run check
 
       - name: Detect changes
         id: changes
@@ -54,13 +52,13 @@ jobs:
       - name: Install browser test tools
         if: steps.changes.outputs.changed == 'true'
         run: |
-          npm install --no-save --package-lock=false playwright@1.63.0
+          npm ci
           npx playwright install --with-deps chrome webkit
           sudo apt-get install -y fonts-noto-cjk
 
       - name: Check desktop and mobile UI
         if: steps.changes.outputs.changed == 'true'
-        run: node scripts/check-browser.mjs
+        run: npm run test:browser
 
       - name: Commit synchronized portfolio state
         if: steps.changes.outputs.changed == 'true'
