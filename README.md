@@ -18,18 +18,19 @@
 
 ## 本地验证
 
+维护脚本使用 Node.js 24.x。静态网站本身可直接打开，无需构建或安装运行时依赖。
+
 ```bash
-node --test scripts/project-card.test.mjs
-node scripts/check-portfolio-sync.mjs
-node scripts/check-homepage.mjs
+npm test
+npm run check
 ```
 
 浏览器回归需要 Playwright：
 
 ```bash
-npm install --no-save --package-lock=false playwright@1.63.0
+npm ci
 npx playwright install --with-deps chrome webkit
-node scripts/check-browser.mjs
+npm run test:browser
 ```
 
 ## AI / 维护者入口

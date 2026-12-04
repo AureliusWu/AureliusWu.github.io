@@ -15,13 +15,13 @@
 
 - 静态 HTML 主页及五个公开项目案例页，案例页包含 Demo 视频。
 - CSS 内联。
-- 零运行时外部依赖、零构建流程；浏览器回归只在开发/CI 环境安装 Playwright。
+- 零运行时外部依赖、零构建流程。`package.json` 和 `package-lock.json` 用于维护脚本和 Playwright 浏览器回归，使用 Node.js 24.x 和 `npm ci`。
 - 入口文件：`index.html`。
 - 界面示意预览：内联 SVG，不展示实时业务数据。
 - Demo 清单：`demos/catalog.json`；播放页：`demos/*.html`；视频、封面和字幕：`demos/media/`。
 - 文档：`README.md`、`CHANGELOG.md`。
 - 版本来源：`VERSION`。
-- 静态门禁：`node --test scripts/project-card.test.mjs`、`node scripts/check-portfolio-sync.mjs`、`node scripts/check-homepage.mjs`。
+- 本地门禁：`npm test`、`npm run check`、`npm run test:browser`；PR 与 Pages 发布使用同一套检查。
 
 ## 开发规则
 
@@ -36,7 +36,7 @@
 - 每个项目使用单个 `a.project-card` 包裹标题和预览，标题为 `h2`；禁止嵌套链接。`data-project` 使用下方仓库名。
 - `article.project-item` 包裹项目卡片与并列的 `a.demo-link`，Demo 按钮不可放进项目链接内。
 - 所有卡片先进入公开案例页；Demo 按钮进入该页的 `#demo` 区域。三个 Web 应用入口放在案例页，外部应用暂时不可用不应阻断项目介绍。
-- 首页保留八个固定应用入口；公开仓库清单和首页计数由同步器生成。完整列表置于 `repositories.html`，数量变化不应影响桌面一屏布局；不要手工改生成目录或用私有仓填充公开列表。
+- 首页保留八个固定应用入口和一个公开仓库目录入口；公开仓库清单和首页计数由同步器生成。完整列表置于 `repositories.html`，数量变化不应影响桌面一屏布局；不要手工改生成目录或用私有仓填充公开列表。
 - Demo 为明确标注的功能示意视频，非实际操作录屏；不使用真实持仓、私有任务或用户图片数据。
 - 视频使用单段不超过 1 MiB 的 H.264 MP4、fast-start 和中文字幕；播放页使用 `controls playsinline preload="none"`，不自动播放。主页不加载视频资源。
 - SVG 预览使用 `preview-image` 类、`role="img"` 及非空 `title`，保证键盘与辅助技术可使用。
