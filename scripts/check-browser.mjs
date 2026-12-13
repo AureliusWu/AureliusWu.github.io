@@ -79,8 +79,36 @@ async function layout(page, name) {
   console.log(`${name}: no overflow, five accessible 44px Demo buttons, no initial resources other than site icons`);
 }
 
+async function enlargedText(page) {
+  for (const [width, scale] of [[320, 200], [768, 200], [1024, 150], [1366, 200]]) {
+    await page.setViewportSize({ width, height: 768 });
+    await page.goto(base);
+    await page.evaluate(percent => { document.documentElement.style.fontSize = percent + '%'; }, scale);
+    const issues = await page.evaluate(() => {
+      const problems = [];
+      if (document.documentElement.scrollWidth > innerWidth) problems.push('horizontal overflow');
+      for (const item of document.querySelectorAll('.project-item')) {
+        const box = selector => item.querySelector(selector).getBoundingClientRect();
+        const button = box('.demo-link');
+        const action = box('.card-action');
+        if (button.top < box('.stack').bottom - 1 ||
+            (button.left < action.right && button.top < action.bottom - 1)) {
+          problems.push(item.querySelector('h2').textContent);
+        }
+      }
+      return problems;
+    });
+    assert.deepEqual(issues, [], `clipped content or overlapping actions at ${width}px / ${scale}%`);
+  }
+}
+
 async function repositoryDirectory(page) {
   await page.goto(base);
+  await page.locator('a[href="#apps"]').click();
+  await page.waitForURL(url => url.hash === '#apps');
+  await page.keyboard.press('Tab');
+  assert.equal(await page.locator('nav#apps a:first-of-type').evaluate(link => link === document.activeElement), true,
+    'application shortcut must take keyboard users to the first app');
   const pagesOrigin = 'https://aureliuswu.github.io/';
   const appLinks = page.locator(`footer a[href^="${pagesOrigin}"]`);
   const expectedApps = ['FundVal', 'fund-compass', 'News', 'Rain', 'Healing', 'NetLove', 'Circuit', 'RESET'];
@@ -205,6 +233,7 @@ try {
     skipPage.keyboard.press('Enter'),
   ]);
   await skipPage.close();
+  await enlargedText(page);
   await repositoryDirectory(page);
   await interactions(desktop, 'desktop', true);
   const android = await chrome.newContext({ ...devices['Pixel 5'] });
