@@ -1,41 +1,200 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="application-version" content="1.6.1"><meta name="description" content="Aurelius Wu 的 AI 产品与应用作品集。了解司忆、ImageLore 等五个个人项目的需求、产品流程、实现取舍与 Demo。"><meta name="author" content="AureliusWu"><meta name="theme-color" content="#f3f5f8"><title>Aurelius Wu · 个人作品集</title><link rel="canonical" href="https://aureliuswu.github.io/"><meta property="og:title" content="Aurelius Wu · 个人作品集"><meta property="og:description" content="从真实需求到应用交付：AI 助手、图片生成记忆库与三个 Web 工具。"><meta property="og:type" content="website"><meta property="og:url" content="https://aureliuswu.github.io/"><link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="16x16 32x32 48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any"><style>:root{color-scheme:light;--bg:#f3f5f8;--text:#17191f;--muted:#566171;--line:#dde2eb;--accent:#5557d9;--green:#137d6d;--orange:#ad571f;--font:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;}*{box-sizing:border-box;}html{scroll-behavior:smooth;}body{margin:0;color:var(--text);background:var(--bg);font-family:var(--font);-webkit-font-smoothing:antialiased;}a{color:inherit;}.skip-link{position:absolute;top:8px;left:16px;z-index:3;padding:12px 16px;background:#fff;border:2px solid var(--accent);border-radius:8px;transform:translateY(-150%);}.skip-link:focus{transform:translateY(0);}.page{width:min(1184px,100%);margin:auto;padding:12px 32px 8px;}.topbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:8px;}.brand{display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;}.brand-mark{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:var(--text);color:#fff;font-size:1.3rem;font-weight:750;}.brand-name{font-size:1.125rem;font-weight:750;letter-spacing:-.035em;}.brand-note{border-left:1px solid var(--line);padding-left:12px;color:var(--muted);font-size:.8125rem;}.header-links{display:flex;align-items:center;gap:16px;}.version{padding:6px 9px;border:1px solid var(--line);border-radius:8px;background:#fff;font:.75rem Consolas,monospace;color:var(--muted);}.github{display:flex;align-items:center;gap:6px;min-height:44px;font-size:.875rem;text-decoration:none;}.intro{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:10px;}.eyebrow{margin:0 0 6px;color:var(--accent);font-size:.8125rem;font-weight:650;}h1{margin:0;font-size:clamp(1.75rem,3.2vw,2rem);font-weight:730;letter-spacing:-.045em;line-height:1.25;}.intro-description{max-width:760px;margin:7px 0 0;color:var(--muted);font-size:.9375rem;line-height:1.5;}.intro-actions{display:flex;flex-wrap:wrap;gap:8px}.intro-button{display:inline-flex;align-items:center;min-height:44px;padding:10px 14px;border:1px solid var(--accent);border-radius:9px;background:var(--accent);color:#fff;font-size:.875rem;font-weight:650;text-decoration:none}.intro-button:hover{box-shadow:0 3px 10px #17191f12}.project-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;}.project-item{--project-color:var(--accent);position:relative;grid-column:span 2;min-width:0;display:flex;}.project-item.desktop{grid-column:span 3;}.project-card{width:100%;display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:#fff;text-decoration:none;transition:border-color .16s,box-shadow .16s;}.project-card:hover{border-color:var(--project-color);box-shadow:0 5px 18px #17191f0b;}a:focus-visible{outline:3px solid var(--accent);outline-offset:4px;}.fundval,.imagelore{--project-color:var(--green);}.news{--project-color:var(--orange);}.preview{position:relative;height:92px;padding:12px 16px 6px;background:#f8f9fc;}.preview-label{position:absolute;top:8px;left:12px;color:var(--muted);font-size:.6875rem;}.preview-image{display:block;width:100%;height:100%;}.card-info{display:flex;flex:1;flex-direction:column;padding:12px 14px;min-width:0;}.card-heading{display:flex;align-items:center;flex-wrap:wrap;gap:8px;}h2{margin:0;font-size:1.25rem;line-height:1.35;font-weight:720;letter-spacing:-.03em;}.type{padding:3px 7px;border-radius:5px;background:#f3f5f8;color:var(--muted);font-size:.75rem;line-height:1.4;}.description{margin:6px 0 0;color:var(--muted);font-size:.875rem;line-height:1.5;}.focus{margin:5px 0 0;color:var(--text);font-size:.8125rem;line-height:1.5}.stack{display:flex;flex-wrap:wrap;gap:5px 10px;margin:7px 0 0;color:var(--project-color);font-size:.75rem;line-height:1.5;}.card-action{display:flex;align-items:center;min-height:44px;width:calc(100% - 6.5rem);margin-top:auto;padding-top:8px;font-size:.875rem;font-weight:650;line-height:1.5;}.demo-link{position:absolute;right:16px;bottom:12px;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:88px;min-height:44px;padding:10px 13px;border:1px solid var(--line);border-radius:9px;background:#f8f9fc;color:var(--project-color);font-size:.875rem;font-weight:650;line-height:1.4;text-decoration:none;}.demo-link svg{width:12px;height:12px;fill:currentColor;flex-shrink:0;}.demo-link:hover{background:#fff;border-color:var(--project-color);}.desktop .project-card{flex-direction:row;}.desktop .preview{width:40%;height:auto;min-height:190px;flex-shrink:0;padding:18px 10px 10px;}.desktop .card-info{padding:14px;}footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 20px;margin-top:10px;color:var(--muted);font-size:.75rem;line-height:1.5;}footer p{margin:0;}
-.repo-links {
-  display: flex;
-  flex: 0 0 100%;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 12px;
-  min-width: 0;
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="application-version" content="1.6.1"><meta name="description" content="Aurelius Wu 的 AI 产品与应用作品集。了解司忆、ImageLore 等五个个人项目的需求、产品流程、实现取舍与 Demo。"><meta name="author" content="AureliusWu"><meta name="theme-color" content="#f3f5f8"><title>Aurelius Wu · 个人作品集</title><link rel="canonical" href="https://aureliuswu.github.io/"><meta property="og:title" content="Aurelius Wu · 个人作品集"><meta property="og:description" content="从真实需求到应用交付：AI 助手、图片生成记忆库与三个 Web 工具。"><meta property="og:type" content="website"><meta property="og:url" content="https://aureliuswu.github.io/"><link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="16x16 32x32 48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any"><style>
+:root{color-scheme:light;--ink:#171d2c;--muted:#525f72;--line:#dce2ed;--blue:#4d4eca}
+*{box-sizing:border-box}
+body,h1,h2,p{margin:0}
+body{background:#f3f5f8;color:var(--ink);font:1rem/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+a{color:inherit;text-decoration:none}
+a:focus-visible,nav:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.skip-link{position:absolute;top:8px;left:12px;z-index:2;padding:12px;background:white;transform:translateY(-150%)}
+.skip-link:focus{transform:none}
+.page{width:min(1184px,100%);margin:auto;padding:12px 32px}
+header,.brand,.links,.heading,footer,nav,.stack,.demo-link,.card-action{display:flex;align-items:center}
+header,footer,nav,.heading,.stack{flex-wrap:wrap}
+header,footer{justify-content:space-between;gap:4px 12px}
+header{padding-bottom:6px;border-bottom:1px solid var(--line)}
+header a,nav a{display:inline-flex;align-items:center;min-height:44px}
+.brand{gap:10px;font-size:1.125rem;font-weight:700;letter-spacing:-.025em}
+.brand b{font-size:20px;line-height:1;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;color:white;background:var(--ink)}
+.brand span{color:var(--muted);font-size:.875rem;font-weight:400;letter-spacing:0}
+.links{gap:20px;font-size:.875rem}
+.links a:hover,nav a:hover,.project-card:hover .card-action{text-decoration:underline;text-underline-offset:4px}
+.intro{margin:12px 0}
+h1{text-wrap:balance;font-size:clamp(1.75rem,3vw,2.25rem);letter-spacing:-.035em;line-height:1.25}
+h1 span,nav a:last-child{color:var(--blue)}
+.intro p{margin-top:6px;color:var(--muted);font-size:.9375rem}
+.project-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;scroll-margin:12px}
+.project-item{container-type:inline-size;--accent:var(--blue);--wash:#e9ebff;grid-column:span 2;position:relative;display:flex;min-width:0}
+.fundval,.imagelore{--accent:#096b5c;--wash:#e0f3ed}
+.news{--accent:#9d4817;--wash:#fceee2}
+.project-card{display:flex;flex-direction:column;min-width:0;width:100%;background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.project-card:is(:hover,:focus-visible){border-color:var(--accent)}
+.preview{background:var(--wash);color:var(--accent);display:flex;align-items:center;justify-content:center;gap:8px;padding:6px 16px}
+.preview-label{font-size:.75rem;font-weight:600;flex:none}
+.preview-image{display:block;min-width:0;width:100%;height:72px}
+.card-info{display:flex;flex-direction:column;min-width:0;flex:1;padding:14px 16px 12px}
+.heading{gap:4px 10px}
+h2{font-size:1.25rem;line-height:1.35}
+.type{color:var(--muted);font-size:.75rem}
+.description{font-size:.9375rem;margin-top:6px;text-wrap:pretty}
+.focus{font-size:.875rem;color:var(--muted);margin-top:5px}
+.stack{gap:3px 12px;color:var(--accent);font:.8125rem/1.5 Consolas,monospace;padding:4px 0}
+.card-action,.demo-link{min-height:44px;font-size:.875rem;font-weight:650;color:var(--accent)}
+.card-action{margin-top:auto;width:calc(100% - 7em - 8px)}
+.demo-link{position:absolute;bottom:13px;right:16px;width:7em;min-width:64px;justify-content:center;gap:6px;background:var(--wash);border-radius:9px}
+.demo-link:is(:hover,:focus-visible){background:var(--accent);color:white}
+.demo-link svg{width:12px;height:12px;fill:currentColor}
+.desktop{grid-column:span 3}
+.desktop .project-card{flex-direction:row}
+.desktop .preview{flex-direction:column;align-items:flex-start;width:38%;padding:12px 14px;gap:4px}
+.desktop .preview-image{height:132px}
+.desktop h2{font-size:1.5rem}
+footer{margin-top:8px;color:var(--muted);font-size:.75rem}
+nav{flex:1 0 100%;gap:0 24px;min-width:0;color:var(--ink);font-size:.875rem;border-bottom:1px solid var(--line);margin-bottom:6px;scroll-margin:10px}
+nav span,nav a:last-child{font-weight:650}
+nav a:last-child{margin-left:auto}
+nav:target{outline:2px solid var(--blue);outline-offset:4px}
+@media(min-width:1100px) and (min-height:850px){
+.page{padding-top:24px}.intro{margin:24px 0}.project-grid{gap:18px}.desktop .preview-image{height:164px}.preview-image{height:98px}.card-info{padding-top:18px}footer{margin-top:14px}
 }
-.repo-links a{text-decoration:none;}.repo-links a:hover{text-decoration:underline;}@media (max-width:1000px){.page{padding:20px 24px;}.project-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.project-item,.project-item.desktop{grid-column:span 1;}.desktop .project-card{flex-direction:column;}.desktop .preview{width:100%;height:132px;min-height:0;padding:16px 16px 8px;}.desktop .card-info{padding:16px;}}@media (max-width:600px){.page{padding:14px 16px 22px;}.topbar{margin-bottom:22px;}.brand-note{display:none;}.header-links{gap:12px;}.intro{margin-bottom:18px;gap:12px;}h1{font-size:1.75rem;}.intro-description{font-size:.875rem;}.project-grid{grid-template-columns:1fr;gap:14px;}.project-item,.project-item.desktop{grid-column:span 1;}.preview,.desktop .preview{width:100%;height:112px;min-height:0;padding:16px 20px 8px;}.card-info,.desktop .card-info{padding:14px 16px 16px;}h2{font-size:1.25rem;}footer{margin-top:22px;}}
-@media (max-width: 860px), (pointer: coarse) {
-  .repo-links {
-    gap: 6px;
-  }
-  .repo-links > span {
-    flex-basis: 100%;
-  }
-  .repo-links a {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 44px;
-    min-height: 44px;
-    padding-inline: 10px;
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    background: #fff;
-  }
+@media(max-width:1040px){
+.page{padding:14px 20px}.project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.project-item,.desktop{grid-column:span 1}
+.desktop .project-card{flex-direction:column}
+.desktop .preview{flex-direction:row;width:100%;align-items:center}
+.desktop .preview-image{height:120px}
+.desktop .preview-label{max-width:4em}.desktop .preview-label span{display:none}
+.news{grid-column:1/-1}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}*,*::before,*::after{transition:none !important;}}</style></head><body><a class="skip-link" href="#projects">跳到项目</a><div class="page"><header class="topbar"><a class="brand" href="index.html" aria-label="Aurelius 主页"><span class="brand-mark" aria-hidden="true">A</span><span class="brand-name">Aurelius</span><span class="brand-note">个人作品集</span></a><div class="header-links"><span class="version" id="site-version" aria-label="主页版本">v1.6.1</span><a class="github" href="https://github.com/AureliusWu" aria-label="GitHub 主页">GitHub ↗</a></div></header><main><div class="intro"><div class="intro-copy"><p class="eyebrow">Aurelius Wu · AI 产品与应用</p><h1>把 AI 和真实需求，做成可用的工具。</h1><p class="intro-description">从需求梳理、流程设计到 AI 辅助开发与迭代。这里记录我围绕个人任务、创作管理和信息获取构建的五个应用。</p></div><div class="intro-actions"><a class="intro-button" href="#projects">浏览代表项目 ↓</a></div></div><section class="project-grid" id="projects" aria-label="项目作品集，司忆和 ImageLore 为代表项目"><article class="project-item desktop agent"><a class="project-card" data-project="Agent" href="demos/agent.html" aria-labelledby="title-agent" aria-describedby="access-agent desc-agent"><div class="preview"><span class="preview-label" aria-hidden="true">代表项目 · 界面示意</span><svg class="preview-image" viewBox="0 0 580 228" role="img" aria-labelledby="p4"><title id="p4">司忆：任务规划、工具执行与验证的功能预览</title><rect x="28" y="14" width="524" height="200" rx="12" fill="white" stroke="#dde2eb"/><path d="M28 49H552" stroke="#dde2eb"/><circle cx="46" cy="32" r="4" fill="#cbd2df"/><circle cx="59" cy="32" r="4" fill="#cbd2df"/><circle cx="72" cy="32" r="4" fill="#cbd2df"/><text x="111" y="36" font-size="13" font-family="sans-serif" fill="#17191f">司忆 · Agent 工作台</text><path d="M135 49v165" stroke="#dde2eb"/><rect x="40" y="65" width="82" height="25" rx="6" fill="#eeedff"/><text x="54" y="82" font-size="11" font-family="sans-serif" fill="#5f61e8">任务</text><text x="54" y="117" font-size="11" font-family="sans-serif" fill="#626a78">记忆</text><text x="54" y="151" font-size="11" font-family="sans-serif" fill="#626a78">工具</text><text x="158" y="81" font-size="12" font-family="sans-serif" fill="#17191f">从想法到完成</text><rect x="158" y="99" width="104" height="49" rx="8" fill="#eeedff"/><text x="190" y="129" font-size="13" font-family="sans-serif" fill="#5f61e8">规划</text><path d="M271 123h23m-5-5 5 5-5 5" stroke="#aab1bd" fill="none"/><rect x="302" y="99" width="104" height="49" rx="8" fill="#eeedff"/><text x="334" y="129" font-size="13" font-family="sans-serif" fill="#5f61e8">执行</text><path d="M415 123h23m-5-5 5 5-5 5" stroke="#aab1bd" fill="none"/><rect x="446" y="99" width="83" height="49" rx="8" fill="#e8f5f1"/><text x="467" y="129" font-size="13" font-family="sans-serif" fill="#168979">验证</text><rect x="158" y="166" width="371" height="25" rx="6" fill="#f3f5f8"/><text x="173" y="183" font-size="10" font-family="sans-serif" fill="#626a78">描述任务，开始协作…</text></svg></div><div class="card-info"><div class="card-heading"><h2 id="title-agent">司忆</h2><span class="type" id="access-agent">源码 v17.0.2 · 正式 v17.0.2</span></div><p class="description" id="desc-agent">拆解任务、执行工具与逐项验证，让文件工作流可追溯。</p><p class="focus">持久任务队列 · 能力发现 · 批量文件</p><p class="stack" aria-label="技术栈"><span>React</span><span>Tauri 2</span><span>Python</span></p><span class="card-action">查看项目 →</span></div></a><a class="demo-link" href="demos/agent.html#demo" aria-label="观看司忆 Demo 功能示意视频"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 2 9 6-9 6z"/></svg><span>Demo</span></a></article><article class="project-item desktop imagelore"><a class="project-card" data-project="ImageLore" href="demos/imagelore.html" aria-labelledby="title-imagelore" aria-describedby="access-imagelore desc-imagelore"><div class="preview"><span class="preview-label" aria-hidden="true">代表项目 · 界面示意</span><svg class="preview-image" viewBox="0 0 580 228" role="img" aria-labelledby="p5"><title id="p5">ImageLore：图片收藏、生成记录与检索的功能预览</title><rect x="28" y="14" width="524" height="200" rx="12" fill="white" stroke="#dde2eb"/><path d="M28 49H552" stroke="#dde2eb"/><text x="45" y="36" font-size="13" font-family="sans-serif" fill="#17191f">ImageLore</text><rect x="346" y="24" width="188" height="17" rx="6" fill="#f3f5f8"/><text x="361" y="36" font-size="10" font-family="sans-serif" fill="#626a78">检索图片与生成记录</text><rect x="43" y="65" width="141" height="104" rx="8" fill="#e2eee9"/><circle cx="148" cy="90" r="12" fill="#f3d4b8"/><path d="m43 154 40-49 31 29 21-16 49 43v8H43Z" fill="#91b7a9"/><path d="m43 156 54-30 45 31 42-20v32H43Z" fill="#477f6c"/><rect x="195" y="65" width="141" height="104" rx="8" fill="#e4e7f7"/><path d="m195 154 45-54 29 25 34-41 33 37v48H195Z" fill="#aaaedd"/><path d="m195 162 50-26 58 22 33-11v22H195Z" fill="#7176b4"/><rect x="349" y="65" width="185" height="126" rx="8" fill="#f3f5f8"/><text x="363" y="84" font-size="11" font-family="sans-serif" fill="#17191f">生成记忆</text><text x="363" y="105" font-size="10" font-family="sans-serif" fill="#626a78">Prompt</text><rect x="363" y="114" width="146" height="5" rx="2" fill="#cbd2df"/><rect x="363" y="126" width="112" height="5" rx="2" fill="#dde2eb"/><text x="363" y="151" font-size="10" font-family="sans-serif" fill="#626a78">版本与谱系</text><path d="M374 172h126" stroke="#91b7a9" stroke-width="2"/><circle cx="374" cy="172" r="5" fill="#168979"/><circle cx="436" cy="172" r="5" fill="#168979"/><circle cx="500" cy="172" r="5" fill="#168979"/><rect x="44" y="180" width="95" height="5" rx="2" fill="#cbd2df"/><rect x="195" y="180" width="106" height="5" rx="2" fill="#cbd2df"/></svg></div><div class="card-info"><div class="card-heading"><h2 id="title-imagelore">ImageLore</h2><span class="type" id="access-imagelore">正式 v1.0.0</span></div><p class="description" id="desc-imagelore">关联图片、提示词与参考来源，找回并复用创作过程。</p><p class="focus">视觉分析 · 多图 Remix · 创作谱系</p><p class="stack" aria-label="技术栈"><span>React</span><span>Tauri 2</span><span>本地 CLIP</span></p><span class="card-action">查看项目 →</span></div></a><a class="demo-link" href="demos/imagelore.html#demo" aria-label="观看ImageLore Demo 功能示意视频"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 2 9 6-9 6z"/></svg><span>Demo</span></a></article><article class="project-item fundval"><a class="project-card" data-project="FundVal" href="demos/fundval.html" aria-labelledby="title-fundval" aria-describedby="desc-fundval"><div class="preview"><span class="preview-label" aria-hidden="true">界面示意</span><svg class="preview-image" viewBox="0 0 440 228" role="img" aria-labelledby="p1"><title id="p1">蜉蝣基金：自选基金与盘中估值趋势的功能预览</title><rect x="20" y="14" width="400" height="200" rx="12" fill="white" stroke="#dde2eb"/><path d="M20 49H420" stroke="#dde2eb"/><circle cx="39" cy="32" r="5" fill="#168979"/><text x="52" y="36" font-size="13" font-family="sans-serif" fill="#17191f">蜉蝣基金</text><rect x="278" y="23" width="59" height="18" rx="5" fill="#e8f5f1"/><text x="290" y="36" font-size="10" font-family="sans-serif" fill="#168979">自选</text><text x="354" y="36" font-size="10" font-family="sans-serif" fill="#626a78">估值</text><rect x="34" y="64" width="116" height="119" rx="7" fill="#f3f5f8"/><text x="46" y="84" font-size="11" font-family="sans-serif" fill="#626a78">我的自选</text><rect x="46" y="97" width="76" height="6" rx="3" fill="#c9d7d3"/><rect x="46" y="112" width="57" height="5" rx="2" fill="#dde2eb"/><rect x="46" y="134" width="81" height="6" rx="3" fill="#c9d7d3"/><rect x="46" y="149" width="48" height="5" rx="2" fill="#dde2eb"/><text x="168" y="82" font-size="11" font-family="sans-serif" fill="#626a78">盘中估值趋势</text><path d="M166 110H401M166 139H401M166 169H401" stroke="#edf0f5"/><path d="m169 154 27-8 20 11 26-34 24 8 25-26 21 10 27-27 25 11 30-20v90H169Z" fill="#e8f5f1"/><path d="m169 154 27-8 20 11 26-34 24 8 25-26 21 10 27-27 25 11 30-20" fill="none" stroke="#168979" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="card-info"><div class="card-heading"><h2 id="title-fundval">蜉蝣基金</h2><span class="type">正式 v16.0.2</span></div><p class="description" id="desc-fundval">集中查看基金估值与持仓，通过截图识别减少手动录入。</p><p class="focus">移动端体验 · 按需 OCR · 数据状态</p><p class="stack" aria-label="技术栈"><span>JavaScript</span><span>PWA</span><span>按需 OCR</span></p><span class="card-action">查看项目 →</span></div></a><a class="demo-link" href="demos/fundval.html#demo" aria-label="观看蜉蝣基金 Demo 功能示意视频"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 2 9 6-9 6z"/></svg><span>Demo</span></a></article><article class="project-item compass"><a class="project-card" data-project="fund-compass" href="demos/fund-compass.html" aria-labelledby="title-compass" aria-describedby="desc-compass"><div class="preview"><span class="preview-label" aria-hidden="true">界面示意</span><svg class="preview-image" viewBox="0 0 440 228" role="img" aria-labelledby="preview-compass"><title id="preview-compass">司南基金：选基分析、择时信号与回测的功能预览</title><rect x="20" y="14" width="400" height="200" rx="12" fill="white" stroke="#dde2eb"/><path d="M20 49H420" stroke="#dde2eb"/><circle cx="39" cy="32" r="5" fill="#5f61e8"/><text x="52" y="36" font-size="13" font-family="sans-serif" fill="#17191f">司南基金</text><text x="266" y="36" font-size="10" font-family="sans-serif" fill="#5f61e8">分析</text><text x="321" y="36" font-size="10" font-family="sans-serif" fill="#626a78">择时</text><text x="374" y="36" font-size="10" font-family="sans-serif" fill="#626a78">回测</text><polygon points="117,72 173,113 152,174 82,174 61,113" fill="#f4f3ff" stroke="#dde2eb"/><polygon points="117,88 155,116 141,158 93,158 79,116" fill="none" stroke="#dde2eb"/><path d="m117 72v75m56-34-56 34m35 27-35-27m-35 27 35-27m-56-34 56 34" stroke="#dde2eb"/><polygon points="117,86 161,116 137,163 89,163 76,118" fill="#5f61e822" stroke="#5f61e8" stroke-width="2"/><text x="206" y="84" font-size="11" font-family="sans-serif" fill="#626a78">多维选基分析</text><rect x="206" y="100" width="189" height="17" rx="5" fill="#f3f5f8"/><rect x="206" y="100" width="147" height="17" rx="5" fill="#dcdcf9"/><rect x="206" y="129" width="189" height="17" rx="5" fill="#f3f5f8"/><rect x="206" y="129" width="119" height="17" rx="5" fill="#dcdcf9"/><rect x="206" y="158" width="189" height="17" rx="5" fill="#f3f5f8"/><rect x="206" y="158" width="162" height="17" rx="5" fill="#dcdcf9"/></svg></div><div class="card-info"><div class="card-heading"><h2 id="title-compass">司南基金</h2><span class="type">源码 v8.0.0</span></div><p class="description" id="desc-compass">将评分、信号与回测整理成可解释、可查看依据的分析流程。</p><p class="focus">证据强度 · 数据覆盖 · 误差复盘</p><p class="stack" aria-label="技术栈"><span>Vue 3</span><span>TypeScript</span><span>FastAPI</span></p><span class="card-action">查看项目 →</span></div></a><a class="demo-link" href="demos/fund-compass.html#demo" aria-label="观看司南基金 Demo 功能示意视频"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 2 9 6-9 6z"/></svg><span>Demo</span></a></article><article class="project-item news"><a class="project-card" data-project="News" href="demos/news.html" aria-labelledby="title-news" aria-describedby="desc-news"><div class="preview"><span class="preview-label" aria-hidden="true">界面示意</span><svg class="preview-image" viewBox="0 0 440 228" role="img" aria-labelledby="p3"><title id="p3">全球新闻：地区筛选与新闻卡片的功能预览</title><rect x="20" y="14" width="400" height="200" rx="12" fill="white" stroke="#dde2eb"/><path d="M20 49H420" stroke="#dde2eb"/><circle cx="39" cy="32" r="5" fill="#d8732f"/><text x="52" y="36" font-size="13" font-family="sans-serif" fill="#17191f">全球新闻</text><rect x="286" y="24" width="115" height="17" rx="6" fill="#f3f5f8"/><circle cx="300" cy="32" r="4" fill="none" stroke="#626a78"/><path d="m303 35 3 3" stroke="#626a78"/><text x="315" y="36" font-size="10" font-family="sans-serif" fill="#626a78">搜索新闻</text><rect x="36" y="63" width="51" height="22" rx="6" fill="#fbeee4"/><text x="49" y="78" font-size="10" font-family="sans-serif" fill="#9a4e1b">全球</text><text x="106" y="78" font-size="10" font-family="sans-serif" fill="#626a78">中国</text><text x="164" y="78" font-size="10" font-family="sans-serif" fill="#626a78">科技</text><rect x="36" y="97" width="110" height="67" rx="7" fill="#e7ecf4"/><circle cx="92" cy="126" r="23" fill="none" stroke="#aebfd7"/><ellipse cx="92" cy="126" rx="11" ry="23" fill="none" stroke="#aebfd7"/><path d="M69 126h46m-41-11h36m-36 22h36" stroke="#aebfd7"/><rect x="157" y="100" width="111" height="5" rx="2" fill="#d8732f"/><rect x="157" y="115" width="235" height="8" rx="3" fill="#cbd2df"/><rect x="157" y="131" width="213" height="6" rx="3" fill="#dde2eb"/><rect x="157" y="147" width="126" height="6" rx="3" fill="#dde2eb"/><path d="M36 177H402" stroke="#dde2eb"/><rect x="36" y="189" width="177" height="6" rx="3" fill="#dde2eb"/></svg></div><div class="card-info"><div class="card-heading"><h2 id="title-news">全球新闻</h2><span class="type">正式 v1.1.0</span></div><p class="description" id="desc-news">聚合新闻与多来源事件，解释话题热度并直达原文。</p><p class="focus">事件追踪 · 来源筛选 · 同代快照</p><p class="stack" aria-label="技术栈"><span>Vue 3</span><span>TypeScript</span><span>Actions 快照</span></p><span class="card-action">查看项目 →</span></div></a><a class="demo-link" href="demos/news.html#demo" aria-label="观看全球新闻 Demo 功能示意视频"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 2 9 6-9 6z"/></svg><span>Demo</span></a></article></section></main><footer><p>由 Aurelius Wu 设计与构建 · AI 辅助开发</p><p>案例资料核对于 2026-11-06</p><nav class="repo-links" aria-label="应用入口">
+@media(max-width:860px),(pointer:coarse){
+nav{gap:8px;padding-bottom:12px}nav span{flex-basis:100%}nav a{min-width:44px;justify-content:center;padding:0 10px;border:1px solid var(--line);background:white;border-radius:8px}
+nav a:last-child{margin:0}
+}
+@media(max-width:640px){
+.page{padding:10px 16px 20px}.brand span{display:none}.links{gap:14px}.intro{margin:20px 0}
+.project-grid{grid-template-columns:1fr}.desktop .preview{padding:8px 16px}
+footer{margin-top:22px}
+}
+@media(max-width:355px){.links{gap:8px}.brand{gap:6px;font-size:1rem}.preview{padding-inline:10px}}
+@container (max-width:17rem){
+.card-action{width:auto;justify-content:center;margin-bottom:calc(max(44px,1.5em) + 6px)}
+.demo-link{width:auto;left:16px}
+.desktop .project-card{flex-direction:column}
+.desktop .preview{width:100%;align-items:center}
+}
+@media(prefers-reduced-motion:no-preference){.project-card,.demo-link{transition:background .16s,border-color .16s}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#projects">跳到项目</a>
+<div class="page">
+<header>
+<a class="brand" href="index.html" aria-label="Aurelius Wu 主页"><b aria-hidden="true">A</b>Aurelius Wu <span>个人作品集</span></a>
+<div class="links"><a href="#apps">应用入口 ↓</a><a href="https://github.com/AureliusWu" aria-label="GitHub 主页">GitHub ↗</a></div>
+</header>
+<main>
+<div class="intro">
+<h1><span>AI</span> 产品与应用</h1>
+<p>从文件处理到图片检索，我梳理需求、设计流程，用 AI 辅助开发了五个应用。</p>
+</div>
+<section class="project-grid" id="projects" aria-label="项目作品集，司忆和 ImageLore 为代表项目">
+<article class="project-item desktop agent">
+<a class="project-card" data-project="Agent" href="demos/agent.html" aria-labelledby="title-agent" aria-describedby="access-agent desc-agent">
+<div class="preview"><span class="preview-label" aria-hidden="true">代表项目<span> · </span><wbr>流程示意</span>
+<svg class="preview-image" viewBox="0 0 180 140" role="img" aria-labelledby="p4"><title id="p4">司忆：任务规划、工具执行与验证的功能预览</title>
+<g fill="white"><rect x="7" y="8" width="116" height="32" rx="8"/><rect x="32" y="54" width="116" height="32" rx="8"/></g>
+<g fill="currentColor"><rect x="57" y="100" width="116" height="32" rx="8"/><path d="M21 18h15v3H21zm0 5h15v3H21zm0 5h9v3H21zm26 34 13 8-13 8z"/></g>
+<g stroke="currentColor" stroke-width="2" fill="none"><path d="M20 40V62Q20 70 28 70H32M45 86V108Q45 116 53 116H57"/><path stroke="white" stroke-width="3" d="m72 116 5 5 10-11"/></g>
+<g font-size="14" font-weight="600" fill="currentColor"><text x="47" y="29">拆解任务</text><text x="72" y="75">执行工具</text><text x="97" y="121" fill="white">逐项验证</text></g>
+</svg></div>
+<div class="card-info">
+<div class="heading"><h2 id="title-agent">司忆</h2><span class="type" id="access-agent">源码 v17.0.2 · 正式 v17.0.2</span></div>
+<p class="description" id="desc-agent">批量处理文件时，让 AI 拆解任务、调用工具，并逐项检查结果。</p>
+<p class="focus">持久任务队列 · 受控执行 · 限定返工</p>
+<p class="stack" aria-label="技术栈"><span>React</span><span>Tauri 2</span><span>Python</span></p>
+<span class="card-action">阅读案例 →</span></div></a>
+<a class="demo-link" href="demos/agent.html#demo" aria-label="观看司忆 Demo 功能示意视频"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 2 9 6-9 6z"/></svg><span>Demo</span></a>
+</article>
+<article class="project-item desktop imagelore">
+<a class="project-card" data-project="ImageLore" href="demos/imagelore.html" aria-labelledby="title-imagelore" aria-describedby="access-imagelore desc-imagelore">
+<div class="preview"><span class="preview-label" aria-hidden="true">代表项目<span> · </span><wbr>创作示意</span>
+<svg class="preview-image" viewBox="0 0 180 140" role="img" aria-labelledby="p5"><title id="p5">ImageLore：图片收藏、生成记录与检索的功能预览</title>
+<g transform="rotate(-10 77 65)"><rect x="14" y="12" width="118" height="92" rx="8" fill="white"/><path fill="#a5b0ed" d="M21 19H125V97H21Z"/><circle cx="45" cy="42" r="12" fill="#fff1cf"/><path fill="#5c63b6" d="m21 72 46-29 58 35v19H21z"/></g>
+<g transform="rotate(7 116 77)"><rect x="52" y="31" width="118" height="94" rx="8" fill="white"/><path fill="#c6eae5" d="M59 38H163V105H59Z"/><circle cx="136" cy="56" r="12" fill="#ffbc70"/><path fill="#63afa3" d="m59 86 35-35 35 34 18-13 16 14v19H59Z"/><path fill="currentColor" d="m59 98 45-24 26 13 33-6v24H59Z"/><path stroke="#7cb7aa" stroke-width="3" d="M62 115h54m6 0h19"/></g>
+</svg></div>
+<div class="card-info">
+<div class="heading"><h2 id="title-imagelore">ImageLore</h2><span class="type" id="access-imagelore">正式 v1.0.0</span></div>
+<p class="description" id="desc-imagelore">从一张图片找回生成它的提示词、参考图和历史版本，继续创作。</p>
+<p class="focus">本地检索 · 多图 Remix · 创作谱系</p>
+<p class="stack" aria-label="技术栈"><span>React</span><span>Tauri 2</span><span>本地 CLIP</span></p>
+<span class="card-action">阅读案例 →</span></div></a>
+<a class="demo-link" href="demos/imagelore.html#demo" aria-label="观看ImageLore Demo 功能示意视频"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 2 9 6-9 6z"/></svg><span>Demo</span></a>
+</article>
+<article class="project-item fundval">
+<a class="project-card" data-project="FundVal" href="demos/fundval.html" aria-labelledby="title-fundval" aria-describedby="access-fundval desc-fundval">
+<div class="preview"><span class="preview-label" aria-hidden="true">估值示意</span>
+<svg class="preview-image" viewBox="0 0 240 80" role="img" aria-labelledby="p1"><title id="p1">蜉蝣基金：自选基金与盘中估值趋势的功能预览</title>
+<rect x="4" y="8" width="230" height="64" rx="8" fill="white"/>
+<path stroke="#c2e2da" stroke-dasharray="4 4" d="M14 24H224M14 40H224M14 56H224"/>
+<path d="m14 53 21-11 17 6 17-13 17 4 17-16 18 19 23-11 19 5 17-12 18 4 22-10" stroke="currentColor" fill="none" stroke-width="3" stroke-linejoin="round"/><circle cx="220" cy="18" r="4" fill="currentColor"/>
+</svg></div>
+<div class="card-info">
+<div class="heading"><h2 id="title-fundval">蜉蝣基金</h2><span class="type" id="access-fundval">正式 v16.0.2</span></div>
+<p class="description" id="desc-fundval">从截图导入持仓，查看基金的盘中估值。</p>
+<p class="focus">截图识别 · 人工确认 · 数据状态</p>
+<p class="stack" aria-label="技术栈"><span>JavaScript</span><span>PWA</span><span>按需 OCR</span></p>
+<span class="card-action">阅读案例 →</span></div></a>
+<a class="demo-link" href="demos/fundval.html#demo" aria-label="观看蜉蝣基金 Demo 功能示意视频"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 2 9 6-9 6z"/></svg><span>Demo</span></a>
+</article>
+<article class="project-item compass">
+<a class="project-card" data-project="fund-compass" href="demos/fund-compass.html" aria-labelledby="title-compass" aria-describedby="access-compass desc-compass">
+<div class="preview"><span class="preview-label" aria-hidden="true">选基示意</span>
+<svg class="preview-image" viewBox="0 0 240 80" role="img" aria-labelledby="preview-compass"><title id="preview-compass">司南基金：选基分析、择时信号与回测的功能预览</title>
+<rect x="4" y="8" width="230" height="64" rx="8" fill="white"/>
+<path d="M53 12 82 33 71 64H35L24 33Z" stroke="#b3b6ec" fill="#eeefff"/><path d="M53 19 69 37 68 60 42 55 29 35Z" stroke="currentColor" stroke-width="2" fill="#a3a9ed"/>
+<g stroke-width="7" stroke-linecap="round"><path stroke="#e5e8fd" d="M103 24H213M103 40H213M103 56H213"/><path stroke="currentColor" d="M103 24H183M103 40H151M103 56H200"/></g>
+</svg></div>
+<div class="card-info">
+<div class="heading"><h2 id="title-compass">司南基金</h2><span class="type" id="access-compass">源码 v8.0.0</span></div>
+<p class="description" id="desc-compass">对照基金评分、择时信号和回测结果。</p>
+<p class="focus">证据强度 · 数据覆盖 · 误差复盘</p>
+<p class="stack" aria-label="技术栈"><span>Vue 3</span><span>TypeScript</span><span>FastAPI</span></p>
+<span class="card-action">阅读案例 →</span></div></a>
+<a class="demo-link" href="demos/fund-compass.html#demo" aria-label="观看司南基金 Demo 功能示意视频"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 2 9 6-9 6z"/></svg><span>Demo</span></a>
+</article>
+<article class="project-item news">
+<a class="project-card" data-project="News" href="demos/news.html" aria-labelledby="title-news" aria-describedby="access-news desc-news">
+<div class="preview"><span class="preview-label" aria-hidden="true">新闻示意</span>
+<svg class="preview-image" viewBox="0 0 240 80" role="img" aria-labelledby="p3"><title id="p3">全球新闻：地区筛选与新闻卡片的功能预览</title>
+<rect x="4" y="8" width="230" height="64" rx="8" fill="white"/>
+<g stroke="#c1682d" stroke-width="1.6" fill="none"><circle cx="50" cy="40" r="24" fill="#ffe5c7"/><ellipse cx="50" cy="40" rx="11" ry="24"/><path d="M26 40H74M30 27Q50 34 70 27M30 53Q50 46 70 53"/></g>
+<path stroke="currentColor" stroke-width="5" d="M91 23H135"/><path stroke="#be9077" stroke-width="4" d="M91 36H214M91 46H202M91 56H163"/>
+</svg></div>
+<div class="card-info">
+<div class="heading"><h2 id="title-news">全球新闻</h2><span class="type" id="access-news">正式 v1.1.0</span></div>
+<p class="description" id="desc-news">比较同一事件的多方报道，追溯原文。</p>
+<p class="focus">事件追踪 · 来源筛选 · 热度说明</p>
+<p class="stack" aria-label="技术栈"><span>Vue 3</span><span>TypeScript</span><span>Actions 快照</span></p>
+<span class="card-action">阅读案例 →</span></div></a>
+<a class="demo-link" href="demos/news.html#demo" aria-label="观看全球新闻 Demo 功能示意视频"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 2 9 6-9 6z"/></svg><span>Demo</span></a>
+</article>
+</section>
+</main>
+<footer>
+<nav id="apps" tabindex="-1" class="repo-links" aria-label="应用入口">
   <span>应用入口</span>
-  <a href="https://aureliuswu.github.io/FundVal/">FundVal</a>
-  <a href="https://aureliuswu.github.io/fund-compass/">fund-compass</a>
-  <a href="https://aureliuswu.github.io/News/">News</a>
-  <a href="https://aureliuswu.github.io/Rain/">Rain</a>
-  <a href="https://aureliuswu.github.io/Healing/">Healing</a>
-  <a href="https://aureliuswu.github.io/NetLove/">NetLove</a>
-  <a href="https://aureliuswu.github.io/Circuit/">Circuit</a>
-  <a href="https://aureliuswu.github.io/RESET/">RESET</a>
+  <a href="https://aureliuswu.github.io/FundVal/">蜉蝣基金</a>
+  <a href="https://aureliuswu.github.io/fund-compass/">司南基金</a>
+  <a href="https://aureliuswu.github.io/News/">全球新闻</a>
+  <a href="https://aureliuswu.github.io/Rain/">雨停之前</a>
+  <a href="https://aureliuswu.github.io/Healing/">湿性愈合</a>
+  <a href="https://aureliuswu.github.io/NetLove/">“网”恋</a>
+  <a href="https://aureliuswu.github.io/Circuit/">回路</a>
+  <a href="https://aureliuswu.github.io/RESET/">回留</a>
   <a data-public-repositories href="repositories.html">公开仓库（18）</a>
-</nav></footer></div></body></html>
+</nav>
+<p>由 Aurelius Wu 设计与构建 · 主页 <span id="site-version">v1.6.1</span></p>
+<p>案例资料核对于 2026-11-06</p>
+</footer>
+</div>
+</body>
+</html>

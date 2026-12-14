@@ -79,6 +79,37 @@ async function layout(page, name) {
   console.log(`${name}: no overflow, five accessible 44px Demo buttons, no initial resources other than site icons`);
 }
 
+async function applicationShortcut(context) {
+  const page = await context.newPage();
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto(base);
+  await page.locator('header a[href="#apps"]').press('Enter');
+  await page.waitForURL(`${base}/#apps`);
+  const links = page.getByRole('navigation', { name: '应用入口' });
+  assert(await links.evaluate(nav => nav === document.activeElement && nav.getBoundingClientRect().top < innerHeight),
+    'application shortcut must move focus to the application links');
+  await page.keyboard.press('Tab');
+  assert(await links.locator('a').first().evaluate(link => link === document.activeElement),
+    'Tab after the shortcut must reach the first application');
+
+  await page.addStyleTag({ content: 'html { font-size: 200% }' });
+  for (const width of [320, 641, 1041]) {
+    await page.setViewportSize({ width, height: 568 });
+    const clear = await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth &&
+      [...document.querySelectorAll('.project-item')].every(item => {
+        const bounds = selector => item.querySelector(selector).getBoundingClientRect();
+        const action = bounds('.card-action');
+        const demo = bounds('.demo-link');
+        return demo.top >= bounds('.stack').bottom - 1 &&
+          (demo.left >= action.right || demo.top >= action.bottom) &&
+          action.width >= 4 * parseFloat(getComputedStyle(item.querySelector('.card-action')).fontSize);
+      }));
+    assert(clear, `${width}px: 200% text must keep the case link readable and clear of Demo`);
+  }
+  report.applicationShortcut = { keyboard: true, enlargedText: true };
+  await page.close();
+}
+
 async function repositoryDirectory(page) {
   await page.goto(base);
   const pagesOrigin = 'https://aureliuswu.github.io/';
@@ -205,6 +236,7 @@ try {
     skipPage.keyboard.press('Enter'),
   ]);
   await skipPage.close();
+  await applicationShortcut(desktop);
   await repositoryDirectory(page);
   await interactions(desktop, 'desktop', true);
   const android = await chrome.newContext({ ...devices['Pixel 5'] });
