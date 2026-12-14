@@ -39,12 +39,15 @@ export function createGitHubRequest(token, { fetchResponse = fetch, wait = delay
         let response;
         try {
           response = await fetchResponse(url, { headers: auth, cache: 'no-store', redirect: 'error', signal: AbortSignal.timeout(15_000) });
+          // Fetch resolves on headers. Keep body reads inside the same retry
+          // budget, but do not turn a malformed payload into a network retry.
+          if (response.ok) return await response.json();
         } catch (error) {
+          if (error instanceof SyntaxError) throw error;
           if (attempt === 2) throw new Error(`GET ${path} failed: ${error.cause?.code ?? error.name}`);
           await wait((attempt + 1) * 500);
           continue;
         }
-        if (response.ok) return response.json();
         const retryWait = rateLimitWait(response, now());
         await response.body?.cancel().catch(() => {});
         if (retryWait !== null) {
