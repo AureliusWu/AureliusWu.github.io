@@ -17,6 +17,37 @@ function fixture(...responses) {
   return { request, calls, waits };
 }
 
+function interruptedBody() {
+  return new Response(new ReadableStream({
+    start(controller) {
+      controller.enqueue(new TextEncoder().encode('[{"name":"partial'));
+      controller.error(new TypeError('response stream was interrupted'));
+    },
+  }));
+}
+
+test('a network failure after HTTP 200 retries the entire public page without partial rows', async () => {
+  const { request, calls, waits } = fixture(interruptedBody(), Response.json([{ name: 'complete' }]));
+  assert.deepEqual(await request('/users/owner/repos?page=2', { anonymousOnly: true }), [{ name: 'complete' }]);
+  assert.deepEqual(waits, [500]);
+  assert.deepEqual(calls.map(call => call.authorization), [undefined, undefined]);
+  assert.equal(calls[0].url, calls[1].url);
+});
+
+test('a stalled response body shares the same three attempts and never changes identity', async () => {
+  const { request, calls, waits } = fixture(interruptedBody(), interruptedBody(), interruptedBody());
+  await assert.rejects(request('/repos/owner/repo/releases'), /GET .* failed: TypeError/);
+  assert.deepEqual(waits, [500, 1_000]);
+  assert.deepEqual(calls.map(call => call.authorization), Array(3).fill('Bearer test-token'));
+});
+
+test('well-transported invalid JSON fails immediately rather than retrying', async () => {
+  const { request, calls, waits } = fixture(new Response('not JSON'));
+  await assert.rejects(request('/users/owner/repos', { anonymousOnly: true }), SyntaxError);
+  assert.deepEqual(waits, []);
+  assert.equal(calls.length, 1);
+});
+
 test('a rate-limited anonymous public listing retries after Retry-After without using a token', async () => {
   const { request, calls, waits } = fixture(
     new Response(null, { status: 403, headers: { 'retry-after': '3' } }),
