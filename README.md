@@ -2,7 +2,7 @@
 
 个人作品集：[aureliuswu.github.io](https://aureliuswu.github.io/)。用于招聘与项目介绍，主页提供项目总览，`demos/` 提供公开案例与功能示意。
 
-当前主页版本：`v1.6.1`。主页版本独立于各应用版本。
+当前主页版本：`v1.7.0`。主页版本独立于各应用版本。
 
 ## 当前项目
 
@@ -10,7 +10,7 @@
 | --- | --- | --- | --- | --- |
 | 蜉蝣基金 / FundVal | 网页应用 | 正式发布 `v16.0.2` | [公开案例](demos/fundval.html)，[打开应用](https://aureliuswu.github.io/FundVal/)：基金盘中观察、本地 OCR 确认导入与行情隔离。 | [功能示意视频](demos/fundval.html) |
 | 司南基金 / fund-compass | 网页应用 | 源码版本 `v8.0.0`；暂无正式发布 | [公开案例](demos/fund-compass.html)，[打开应用](https://aureliuswu.github.io/fund-compass/)：筛选、评分、信号、回测与证据条件。 | [功能示意视频](demos/fund-compass.html) |
-| 全球新闻 / News | 网页应用 | 正式发布（带已知限制） `v1.1.0` | [公开案例](demos/news.html)，[打开应用](https://aureliuswu.github.io/News/)：同代快照、事件聚合、多来源筛选与原文跳转；AI 摘要和翻译未启用。 | [功能示意视频](demos/news.html) |
+| 全球新闻 / News | 网页应用 | 正式发布（带已知限制） `v1.2.0` | [公开案例](demos/news.html)，[打开应用](https://aureliuswu.github.io/News/)：同代快照、事件聚合、多来源筛选与原文跳转；AI 摘要和翻译未启用。 | [功能示意视频](demos/news.html) |
 | 司忆 / Agent | 桌面项目 | 源码版本 `v17.0.2`；正式发布 `v17.0.2` | [公开案例](demos/agent.html)：持久任务、受控执行、按验收要求验证与限定返工；内置批量文件操作。 | [功能示意视频](demos/agent.html) |
 | ImageLore | 桌面项目 | 正式发布（带已知限制） `v1.0.0` | [公开案例](demos/imagelore.html)：生成记忆、Visual DNA、Remix 多参考与 Reference Inbox，保留本地检索和生成谱系。 | [功能示意视频](demos/imagelore.html) |
 
