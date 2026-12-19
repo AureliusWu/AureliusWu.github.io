@@ -1,0 +1,50 @@
+:root {
+  color-scheme: light;
+  --ink: #151c2c;
+  --muted: #515f76;
+  --accent: #4145b6;
+  --line: #d8e0ec;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body { margin: 0; background: #f3f5f8; color: var(--ink) }
+.page { max-width: 70rem; margin: auto; padding: 0 clamp(1rem,4vw,2.5rem) 2rem }
+a { color: var(--accent); text-decoration: none }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px }
+nav, header, .brand, nav a, .search, .repositories a { display: flex; align-items: center; gap: .65rem }
+nav, header { flex-wrap: wrap; justify-content: space-between }
+nav { min-height: 4.5rem; padding: .5rem 0; border-bottom: 1px solid var(--line) }
+nav a { min-height: 44px; font-weight: 600; font-size: .94rem }
+nav a:hover { text-decoration: underline }
+.brand { color: var(--ink); overflow-wrap: anywhere }
+.brand b { display: grid; place-items: center; flex: none; width: 2.1rem; height: 2.1rem; background: var(--ink); border-radius: .62rem; color: white; font-size: 1.15rem }
+header { margin: clamp(1.5rem,4vw,2.7rem) 0 1.5rem; gap: 1rem }
+h1 { font-size: clamp(1.85rem,4vw,2.45rem); line-height: 1.25; margin: 0; letter-spacing: -.03em }
+p { margin: .42rem 0 0; color: var(--muted); font-size: .95rem; line-height: 1.6 }
+.search { flex: 0 1 23rem; max-width: 100%; min-width: 0; padding-left: .85rem; border: 1px solid #bec9dc; border-radius: .8rem; background: white; gap: .55rem }
+.search:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px #4145b623 }
+.search svg { flex: none; color: var(--muted) }
+input, button { font: inherit; border: 0; background: none; color: inherit }
+input { min-width: 0; flex: 1; width: 100%; min-height: 48px; padding: .5rem .36rem .5rem 0; outline: none }
+input:focus-visible { outline: none }
+input::-webkit-search-cancel-button { appearance: none }
+input::placeholder { color: #627087; opacity: 1 }
+button { min-width: 44px; min-height: 44px; padding: 0 .85rem; color: var(--accent); font-weight: 600; font-size: .9rem; cursor: pointer }
+button:hover { text-decoration: underline }
+button:focus-visible { outline-offset: -4px; border-radius: .7rem }
+.repositories { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill,minmax(min(14.5rem,100%),1fr)); gap: .8rem }
+.repositories li { min-width: 0 }
+.repositories a { height: 100%; min-height: 4.7rem; justify-content: space-between; padding: .82rem 1rem; border: 1px solid var(--line); border-radius: .8rem; background: white; color: var(--ink) }
+.repositories a:is(:hover,:focus-visible) { border-color: var(--accent); color: var(--accent); background: #fafaff }
+.title { min-width: 0; overflow-wrap: anywhere; font-size: 1rem; line-height: 1.5; font-weight: 650 }
+.title small { display: block; font-weight: 450; color: var(--muted); font-size: .85rem; margin-top: .12rem }
+.arrow { flex: none; color: var(--accent); font-size: 1.12rem }
+#no-results { padding: 2.5rem 1rem; text-align: center; background: white; border-radius: .8rem; border: 1px dashed var(--line) }
+@media(max-width: 40rem) {
+  .search { flex: 1 1 100% }
+  .repositories { gap: .6rem }
+  .repositories a { min-height: 3.8rem }
+  nav { gap: .35rem }
+}
+@media(forced-colors: active) { .search:focus-within { outline: 2px solid Highlight } }

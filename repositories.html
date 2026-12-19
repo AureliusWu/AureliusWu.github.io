@@ -8,40 +8,151 @@
   <link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="16x16 32x32 48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
   <style>
-    :root{color-scheme:light;--page:#f3f5f8;--ink:#17191f;--muted:#566171;--line:#dde2eb;--accent:#4648b7;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}
-    *{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink)}.page{max-width:68rem;margin:auto;padding:clamp(1rem,4vw,2.5rem)}
-    a{color:var(--accent)}a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}nav a:hover{text-decoration:underline}
-    h1{margin:1rem 0 .35rem;font-size:clamp(1.85rem,4vw,2.65rem);line-height:1.2}.summary{margin:0 0 1.25rem;color:var(--muted);line-height:1.6}
-    .repositories{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr));gap:.65rem}.repositories li{min-width:0}.repositories a{min-height:44px;height:100%;padding:.65rem .9rem;display:flex;align-items:center;justify-content:space-between;gap:.65rem;border:1px solid var(--line);border-radius:.6rem;background:white;color:var(--ink);text-decoration:none;font-weight:600;overflow-wrap:anywhere}.repositories a:hover{border-color:var(--accent);color:var(--accent)}.repositories a span:last-child{color:var(--muted);flex:none}
+:root {
+  color-scheme: light;
+  --ink: #151c2c;
+  --muted: #515f76;
+  --accent: #4145b6;
+  --line: #d8e0ec;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body { margin: 0; background: #f3f5f8; color: var(--ink) }
+.page { max-width: 70rem; margin: auto; padding: 0 clamp(1rem,4vw,2.5rem) 2rem }
+a { color: var(--accent); text-decoration: none }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px }
+nav, header, .brand, nav a, .search, .repositories a { display: flex; align-items: center; gap: .65rem }
+nav, header { flex-wrap: wrap; justify-content: space-between }
+nav { min-height: 4.5rem; padding: .5rem 0; border-bottom: 1px solid var(--line) }
+nav a { min-height: 44px; font-weight: 600; font-size: .94rem }
+nav a:hover { text-decoration: underline }
+.brand { color: var(--ink); overflow-wrap: anywhere }
+.brand b { display: grid; place-items: center; flex: none; width: 2.1rem; height: 2.1rem; background: var(--ink); border-radius: .62rem; color: white; font-size: 1.15rem }
+header { margin: clamp(1.5rem,4vw,2.7rem) 0 1.5rem; gap: 1rem }
+h1 { font-size: clamp(1.85rem,4vw,2.45rem); line-height: 1.25; margin: 0; letter-spacing: -.03em }
+p { margin: .42rem 0 0; color: var(--muted); font-size: .95rem; line-height: 1.6 }
+.search { flex: 0 1 23rem; max-width: 100%; min-width: 0; padding-left: .85rem; border: 1px solid #bec9dc; border-radius: .8rem; background: white; gap: .55rem }
+.search:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px #4145b623 }
+.search svg { flex: none; color: var(--muted) }
+input, button { font: inherit; border: 0; background: none; color: inherit }
+input { min-width: 0; flex: 1; width: 100%; min-height: 48px; padding: .5rem .36rem .5rem 0; outline: none }
+input:focus-visible { outline: none }
+input::-webkit-search-cancel-button { appearance: none }
+input::placeholder { color: #627087; opacity: 1 }
+button { min-width: 44px; min-height: 44px; padding: 0 .85rem; color: var(--accent); font-weight: 600; font-size: .9rem; cursor: pointer }
+button:hover { text-decoration: underline }
+button:focus-visible { outline-offset: -4px; border-radius: .7rem }
+.repositories { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill,minmax(min(14.5rem,100%),1fr)); gap: .8rem }
+.repositories li { min-width: 0 }
+.repositories a { height: 100%; min-height: 4.7rem; justify-content: space-between; padding: .82rem 1rem; border: 1px solid var(--line); border-radius: .8rem; background: white; color: var(--ink) }
+.repositories a:is(:hover,:focus-visible) { border-color: var(--accent); color: var(--accent); background: #fafaff }
+.title { min-width: 0; overflow-wrap: anywhere; font-size: 1rem; line-height: 1.5; font-weight: 650 }
+.title small { display: block; font-weight: 450; color: var(--muted); font-size: .85rem; margin-top: .12rem }
+.arrow { flex: none; color: var(--accent); font-size: 1.12rem }
+#no-results { padding: 2.5rem 1rem; text-align: center; background: white; border-radius: .8rem; border: 1px dashed var(--line) }
+@media(max-width: 40rem) {
+  .search { flex: 1 1 100% }
+  .repositories { gap: .6rem }
+  .repositories a { min-height: 3.8rem }
+  nav { gap: .35rem }
+}
+@media(forced-colors: active) { .search:focus-within { outline: 2px solid Highlight } }
   </style>
 </head>
 <body>
   <div class="page">
-    <nav aria-label="页面导航"><a href="index.html">← 返回首页</a><a href="https://github.com/AureliusWu">GitHub 主页 ↗</a></nav>
+    <nav aria-label="页面导航">
+      <a href="index.html">← 返回首页</a>
+      <a class="brand" href="https://github.com/AureliusWu" aria-label="AureliusWu 的 GitHub 主页"><b aria-hidden="true">A</b>AureliusWu ↗</a>
+    </nav>
     <main>
-      <h1>公开仓库</h1>
-      <p class="summary">AureliusWu 在 GitHub 上的 18 个公开仓库。</p>
-    <ul class="repositories">
-      <li><a href="https://github.com/AureliusWu/Agent"><span>Agent</span><span aria-hidden="true">↗</span></a></li>
-      <li><a href="https://github.com/AureliusWu/AureliusWu.github.io"><span>AureliusWu.github.io</span><span aria-hidden="true">↗</span></a></li>
-      <li><a href="https://github.com/AureliusWu/Circuit"><span>Circuit</span><span aria-hidden="true">↗</span></a></li>
-      <li><a href="https://github.com/AureliusWu/fund-compass"><span>fund-compass</span><span aria-hidden="true">↗</span></a></li>
-      <li><a href="https://github.com/AureliusWu/FundVal"><span>FundVal</span><span aria-hidden="true">↗</span></a></li>
-      <li><a href="https://github.com/AureliusWu/Healing"><span>Healing</span><span aria-hidden="true">↗</span></a></li>
-      <li><a href="https://github.com/AureliusWu/Hollow"><span>Hollow</span><span aria-hidden="true">↗</span></a></li>
-      <li><a href="https://github.com/AureliusWu/ImageLore"><span>ImageLore</span><span aria-hidden="true">↗</span></a></li>
-      <li><a href="https://github.com/AureliusWu/Map"><span>Map</span><span aria-hidden="true">↗</span></a></li>
-      <li><a href="https://github.com/AureliusWu/Messenger"><span>Messenger</span><span aria-hidden="true">↗</span></a></li>
-      <li><a href="https://github.com/AureliusWu/NetLove"><span>NetLove</span><span aria-hidden="true">↗</span></a></li>
-      <li><a href="https://github.com/AureliusWu/News"><span>News</span><span aria-hidden="true">↗</span></a></li>
-      <li><a href="https://github.com/AureliusWu/Rain"><span>Rain</span><span aria-hidden="true">↗</span></a></li>
-      <li><a href="https://github.com/AureliusWu/Remotion"><span>Remotion</span><span aria-hidden="true">↗</span></a></li>
-      <li><a href="https://github.com/AureliusWu/RESET"><span>RESET</span><span aria-hidden="true">↗</span></a></li>
-      <li><a href="https://github.com/AureliusWu/SiLing"><span>SiLing</span><span aria-hidden="true">↗</span></a></li>
-      <li><a href="https://github.com/AureliusWu/VN-Engine-v2"><span>VN-Engine-v2</span><span aria-hidden="true">↗</span></a></li>
-      <li><a href="https://github.com/AureliusWu/Workbench"><span>Workbench</span><span aria-hidden="true">↗</span></a></li>
-    </ul>
+      <header>
+        <div>
+          <h1>公开仓库</h1>
+          <p id="result-count" role="status">共 19 个，按名称排序</p>
+        </div>
+        <div id="directory-search" class="search" role="search" hidden>
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+          <input type="search" aria-label="搜索公开仓库" aria-controls="repositories" autocomplete="off" spellcheck="false" placeholder="搜索仓库名或中文名">
+          <button type="button" aria-label="清空搜索" hidden>清空</button>
+        </div>
+      </header>
+      <ul id="repositories" class="repositories">
+      <li><a href="https://github.com/AureliusWu/Agent"><span class="title"><span data-name>Agent</span><small data-name>司忆</small></span><span class="arrow" aria-hidden="true">↗</span></a></li>
+      <li><a href="https://github.com/AureliusWu/AureliusWu.github.io"><span class="title"><span data-name>AureliusWu.github.io</span></span><span class="arrow" aria-hidden="true">↗</span></a></li>
+      <li><a href="https://github.com/AureliusWu/Circuit"><span class="title"><span data-name>Circuit</span><small data-name>回路</small></span><span class="arrow" aria-hidden="true">↗</span></a></li>
+      <li><a href="https://github.com/AureliusWu/fund-compass"><span class="title"><span data-name>fund-compass</span><small data-name>司南基金</small></span><span class="arrow" aria-hidden="true">↗</span></a></li>
+      <li><a href="https://github.com/AureliusWu/FundVal"><span class="title"><span data-name>FundVal</span><small data-name>蜉蝣基金</small></span><span class="arrow" aria-hidden="true">↗</span></a></li>
+      <li><a href="https://github.com/AureliusWu/Healing"><span class="title"><span data-name>Healing</span><small data-name>湿性愈合</small></span><span class="arrow" aria-hidden="true">↗</span></a></li>
+      <li><a href="https://github.com/AureliusWu/Hollow"><span class="title"><span data-name>Hollow</span></span><span class="arrow" aria-hidden="true">↗</span></a></li>
+      <li><a href="https://github.com/AureliusWu/ImageLore"><span class="title"><span data-name>ImageLore</span></span><span class="arrow" aria-hidden="true">↗</span></a></li>
+      <li><a href="https://github.com/AureliusWu/Map"><span class="title"><span data-name>Map</span></span><span class="arrow" aria-hidden="true">↗</span></a></li>
+      <li><a href="https://github.com/AureliusWu/Messenger"><span class="title"><span data-name>Messenger</span></span><span class="arrow" aria-hidden="true">↗</span></a></li>
+      <li><a href="https://github.com/AureliusWu/NetLove"><span class="title"><span data-name>NetLove</span><small data-name>“网”恋</small></span><span class="arrow" aria-hidden="true">↗</span></a></li>
+      <li><a href="https://github.com/AureliusWu/News"><span class="title"><span data-name>News</span><small data-name>全球新闻</small></span><span class="arrow" aria-hidden="true">↗</span></a></li>
+      <li><a href="https://github.com/AureliusWu/Rain"><span class="title"><span data-name>Rain</span><small data-name>雨停之前</small></span><span class="arrow" aria-hidden="true">↗</span></a></li>
+      <li><a href="https://github.com/AureliusWu/Remotion"><span class="title"><span data-name>Remotion</span></span><span class="arrow" aria-hidden="true">↗</span></a></li>
+      <li><a href="https://github.com/AureliusWu/RESET"><span class="title"><span data-name>RESET</span><small data-name>回留</small></span><span class="arrow" aria-hidden="true">↗</span></a></li>
+      <li><a href="https://github.com/AureliusWu/RPG"><span class="title"><span data-name>RPG</span></span><span class="arrow" aria-hidden="true">↗</span></a></li>
+      <li><a href="https://github.com/AureliusWu/SiLing"><span class="title"><span data-name>SiLing</span></span><span class="arrow" aria-hidden="true">↗</span></a></li>
+      <li><a href="https://github.com/AureliusWu/VN-Engine-v2"><span class="title"><span data-name>VN-Engine-v2</span></span><span class="arrow" aria-hidden="true">↗</span></a></li>
+      <li><a href="https://github.com/AureliusWu/Workbench"><span class="title"><span data-name>Workbench</span></span><span class="arrow" aria-hidden="true">↗</span></a></li>
+      </ul>
+      <p id="no-results" hidden>没有找到匹配的仓库，请更换关键词。</p>
     </main>
   </div>
+  <script>
+(() => {
+  const search = document.querySelector('#directory-search');
+  const list = document.querySelector('#repositories');
+  if (!search || !list) return;
+
+  const input = search.querySelector('input');
+  const clear = search.querySelector('button');
+  const status = document.querySelector('#result-count');
+  const empty = document.querySelector('#no-results');
+  const normalize = value => value.normalize('NFKC').toLowerCase().replace(/[\s._“”\-]+/g, '');
+  const entries = Array.from(list.children, row => ({
+    row,
+    keys: Array.from(row.querySelectorAll('[data-name]'), node => normalize(node.textContent)),
+  }));
+  const initial = status.textContent;
+  let previous;
+  function filter() {
+    clear.hidden = input.value.length === 0;
+    const query = normalize(input.value);
+    if (query === previous) return;
+    previous = query;
+    let matches = 0;
+    for (const { row, keys } of entries) {
+      const show = !query || keys.some(key => key.includes(query));
+      if (row.hidden === show) row.hidden = !show;
+      if (show) matches++;
+    }
+    empty.hidden = matches !== 0;
+    status.textContent = query ? '找到 ' + matches + ' 个，共 ' + entries.length + ' 个' : initial;
+  }
+
+  function reset() {
+    input.value = '';
+    filter();
+    input.focus();
+  }
+
+  input.addEventListener('input', event => { if (!event.isComposing) filter(); });
+  input.addEventListener('compositionend', filter);
+  input.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !event.isComposing && input.value) {
+      event.preventDefault();
+      reset();
+    }
+  });
+  clear.addEventListener('click', reset);
+  window.addEventListener('pageshow', filter);
+  filter();
+  search.hidden = false;
+})();
+  </script>
 </body>
 </html>

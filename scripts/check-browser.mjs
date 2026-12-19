@@ -5,6 +5,7 @@ import { dirname, extname, resolve, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 import { chromium, webkit, devices } from 'playwright';
+import { checkDirectory, checkStaticDirectory } from './directory/browser.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const output = resolve(root, 'browser-report');
@@ -238,10 +239,13 @@ try {
   await skipPage.close();
   await applicationShortcut(desktop);
   await repositoryDirectory(page);
+  await checkDirectory(desktop, base, output, 'desktop');
+  await checkStaticDirectory(chrome, base);
   await interactions(desktop, 'desktop', true);
   const android = await chrome.newContext({ ...devices['Pixel 5'] });
   const phonePage = await android.newPage();
   await layout(phonePage, 'android-pixel5');
+  await checkDirectory(android, base, output, 'android');
   await interactions(android, 'android', true);
   await android.close(); await desktop.close();
 
@@ -249,6 +253,7 @@ try {
   const ios = await safari.newContext({ ...devices['iPhone 13'] });
   const iosPage = await ios.newPage();
   await layout(iosPage, 'webkit-iphone13');
+  await checkDirectory(ios, base, output, 'ios');
   await interactions(ios, 'ios', false);
   await ios.close();
   report.passed = true;

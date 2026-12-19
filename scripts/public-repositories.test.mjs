@@ -66,3 +66,21 @@ test('invalid API top-level shape or an invalid owner does not produce a directo
   assert.throws(() => renderRepositoriesPage(owner, ['<img src=x>']), /Invalid public repository names/);
   assert.match(renderRepositoriesPage(owner, []), /暂无公开仓库/);
 });
+
+
+test('directory aliases are scoped to public names of the portfolio owner', () => {
+  const html = renderRepositoriesPage(owner, ['Agent', 'FundVal', 'fund-compass']);
+  assert.match(html, /<small data-name>司忆<\/small>/);
+  assert.match(html, /<small data-name>司南基金<\/small>/);
+  assert.doesNotMatch(html, /全球新闻|\/News"/);
+  assert.doesNotMatch(renderRepositoriesPage('OtherOwner', ['Agent']), /司忆/);
+  assert.match(html, /id="directory-search"[^>]* hidden>/);
+  assert.doesNotMatch(html, /<script\s+src|innerHTML|localStorage|\bfetch\(/);
+  assert.equal(renderRepositoriesPage(owner, ['Agent']), renderRepositoriesPage(owner, ['Agent', 'agent']));
+});
+
+test('empty directories need neither a search input nor a client script', () => {
+  const page = renderRepositoriesPage(owner, []);
+  assert.doesNotMatch(page, /<input\b|<script\b|<ul\b/);
+  assert.match(page, /暂无公开仓库/);
+});
