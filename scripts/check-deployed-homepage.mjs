@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { setTimeout as delay } from 'node:timers/promises';
+import { verifyPublishedFiles } from './deployed-assets.mjs';
 
 const commit = process.argv[2];
 assert.match(commit ?? '', /^[a-f0-9]{40}$/, 'Pass the full expected Git commit SHA');
@@ -34,15 +35,5 @@ for (let attempt = 0; attempt < 12; attempt++) {
 }
 if (lastError) throw lastError;
 
-const files = ['index.html', 'repositories.html', 'favicon.svg', 'favicon.ico', 'data/projects.json', 'data/repositories.json',
-  ...catalog.flatMap(({ slug }) => [`demos/${slug}.html`, `demos/media/${slug}.mp4`])];
-await Promise.all(files.map(async (file) => {
-  const actual = await fetchFile(file === 'index.html' ? '' : file);
-  const expected = read(file);
-  if (/\.(html|svg|json)$/.test(file)) {
-    assert.ok(text(actual) === text(expected), `${file} must match the verified commit`);
-  } else {
-    assert.ok(actual.equals(expected), `${file} must match the verified commit`);
-  }
-}));
-console.log(`Production v${version} (${commit}): build marker and ${files.length} files match.`);
+const count = await verifyPublishedFiles(catalog, read, fetchFile);
+console.log(`Production v${version} (${commit}): build marker and ${count} files match.`);
