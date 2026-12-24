@@ -1,26 +1,15 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createGitHubRequest, GitHubRateLimitError } from './github-api.mjs';
+import { GitHubRateLimitError } from './github-api.mjs';
+import { createPortfolioSource } from './portfolio-source.mjs';
 import { configs, owner, latestFormal, latestPrerelease, readmeCandidate, readmeVersion, snapshot, projectPages } from './project-card.mjs';
-import { normalizePublicRepositories, renderRepositoriesPage, updateRepositoryLink } from './public-repositories.mjs';
+import { renderRepositoriesPage, updateRepositoryLink } from './public-repositories.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const token = process.env.GH_TOKEN || process.env.GITHUB_TOKEN || '';
 const dryRun = process.argv.includes('--dry-run');
 const read = name => readFileSync(resolve(root, name), 'utf8');
-const request = createGitHubRequest(token);
-
-async function publicOwnedRepositories() {
-  const rows = [];
-  for (let page = 1; ; page++) {
-    const batch = await request(`/users/${owner}/repos?type=owner&sort=full_name&direction=asc&per_page=100&page=${page}`,
-      { anonymousOnly: true });
-    if (!Array.isArray(batch)) throw new Error('Public repository listing is malformed');
-    rows.push(...batch);
-    if (batch.length < 100) return normalizePublicRepositories(owner, rows);
-  }
-}
+const { request, publicOwnedRepositories } = createPortfolioSource();
 
 async function lookup(config) {
   const prefix = `/repos/${owner}/${config.repo}`;
