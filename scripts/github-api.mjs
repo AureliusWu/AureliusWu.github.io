@@ -27,12 +27,14 @@ function rateLimitWait(response, now) {
   return waits.length === 1 ? 60_000 : Math.max(...waits);
 }
 
-export function createGitHubRequest(token, { fetchResponse = fetch, wait = delay, now = Date.now } = {}) {
+export function createGitHubRequest(token, {
+  fetchResponse = fetch, wait = delay, now = Date.now, allowAnonymousFallback = true,
+} = {}) {
   return async function request(path, { allowMissing = false, anonymousOnly = false } = {}) {
     const url = api + path;
-    const headers = token && !anonymousOnly
-      ? [{ ...anonymous, Authorization: `Bearer ${token}` }, anonymous]
-      : [anonymous];
+    const headers = [];
+    if (token && !anonymousOnly) headers.push({ ...anonymous, Authorization: `Bearer ${token}` });
+    if (!headers.length || allowAnonymousFallback) headers.push(anonymous);
     let waitedForRateLimit = false;
     for (const [index, auth] of headers.entries()) {
       for (let attempt = 0; attempt < 3; attempt++) {
